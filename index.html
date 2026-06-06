@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>SalaryCat</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #101114;
+        --panel: rgba(255, 255, 255, 0.08);
+        --text: #f8f4ec;
+        --muted: #c5c0b8;
+        --accent: #4cc38a;
+        --accent-strong: #2a9f6b;
+        --line: rgba(255, 255, 255, 0.16);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        min-height: 100%;
+        margin: 0;
+      }
+
+      body {
+        display: grid;
+        place-items: center;
+        padding: max(18px, env(safe-area-inset-top)) 18px max(22px, env(safe-area-inset-bottom));
+        background:
+          linear-gradient(180deg, rgba(76, 195, 138, 0.16), transparent 34%),
+          radial-gradient(circle at 50% 115%, rgba(237, 104, 92, 0.2), transparent 42%),
+          var(--bg);
+        color: var(--text);
+        font-family: ui-rounded, "SF Pro Rounded", "SF Pro Display", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      main {
+        width: min(92vw, 520px);
+        display: grid;
+        justify-items: center;
+        gap: 18px;
+        text-align: center;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(34px, 12vw, 66px);
+        line-height: 0.95;
+        letter-spacing: 0;
+      }
+
+      .message {
+        margin: 0;
+        color: var(--muted);
+        font-size: clamp(18px, 5vw, 24px);
+        line-height: 1.35;
+      }
+
+      .cat-wrap {
+        width: min(88vw, 420px);
+        aspect-ratio: 1 / 1;
+        display: grid;
+        place-items: center;
+      }
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        image-rendering: auto;
+      }
+
+      .controls {
+        width: 100%;
+        display: grid;
+        gap: 10px;
+        justify-items: center;
+      }
+
+      button {
+        min-height: 48px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 0 18px;
+        background: var(--accent);
+        color: #07130d;
+        font: 700 17px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        letter-spacing: 0;
+        box-shadow: 0 10px 28px rgba(76, 195, 138, 0.22);
+      }
+
+      button:active {
+        transform: translateY(1px);
+        background: var(--accent-strong);
+      }
+
+      .hint {
+        min-height: 20px;
+        margin: 0;
+        color: rgba(248, 244, 236, 0.72);
+        font-size: 14px;
+        line-height: 1.4;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>SalaryCat</h1>
+      <p class="message">我真的特别爱你</p>
+      <div class="cat-wrap" aria-label="小猫动画">
+        <img src="cat.GIF" alt="小猫动画">
+      </div>
+      <div class="controls">
+        <button id="musicButton" type="button">播放音乐</button>
+        <p id="hint" class="hint">手机浏览器需要点一下才会播放声音</p>
+      </div>
+      <audio id="music" src="music.mp3" loop preload="auto"></audio>
+    </main>
+
+    <script>
+      const button = document.querySelector("#musicButton");
+      const hint = document.querySelector("#hint");
+      const music = document.querySelector("#music");
+
+      button.addEventListener("click", async () => {
+        if (music.paused) {
+          try {
+            await music.play();
+            button.textContent = "暂停音乐";
+            hint.textContent = "音乐播放中";
+          } catch {
+            hint.textContent = "浏览器拦截了播放，请再点一次";
+          }
+        } else {
+          music.pause();
+          button.textContent = "播放音乐";
+          hint.textContent = "音乐已暂停";
+        }
+      });
+    </script>
+  </body>
+</html>
